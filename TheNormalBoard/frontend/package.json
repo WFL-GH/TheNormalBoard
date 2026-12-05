@@ -1,12 +1,10 @@
 {
   "name": "@tnb/frontend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TheNormalBoard Frontend — 与宿主解耦的 Vue3 + 纯 HTML/JS/CSS 白板前端",
   "private": true,
   "license": "UNLICENSED",
-
   "type": "module",
-
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
@@ -15,12 +13,10 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-
   "dependencies": {
     "vue": "^3.5.0",
     "pinia": "^2.2.0"
   },
-
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.1.0",
     "typescript": "^5.7.0",

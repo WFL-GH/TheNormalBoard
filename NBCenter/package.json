@@ -1,31 +1,26 @@
 {
   "name": "@tnb/nbcenter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NBCenter — TheNormalBoard 托盘常驻 Electron 应用（托盘/设置中心/宿主切换）",
   "private": true,
   "license": "UNLICENSED",
-
-  "main": "dist/main/index.js",
+  "main": "src/main/index.ts",
   "type": "module",
-
   "scripts": {
-    "dev": "electron . --enable-logging",
+    "dev": "electron --import tsx . --enable-logging",
+    "dev:tsx": "electron -r tsx . --enable-logging",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "start": "electron . --prod"
+    "start": "electron --import tsx . --prod",
+    "start:headless": "node --import tsx scripts/headless.mjs"
   },
-
-  "dependencies": {
-    "@tnb/core": "*"
-  },
-
+  "dependencies": {},
   "devDependencies": {
     "@types/node": "^26.0.0",
     "electron": "^33.0.0",
-    "electron-builder": "^25.0.0",
+    "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   },
-
   "build": {
     "appId": "com.thenormalboard.nbcenter",
     "productName": "NBCenter",
@@ -37,5 +32,8 @@
       "assets/**/*",
       "electron-builder.yml"
     ]
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

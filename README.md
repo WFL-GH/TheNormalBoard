@@ -1,56 +1,56 @@
-# TheNormalBoard v0.1.0
+# TheNormalBoard v0.2.0
 
 **跨宿主电子白板 · Cross-host digital whiteboard**
 
-版本 / Version: v0.1.0 · Phase 0–1 · Core Service 骨架 / Core service skeleton
+版本 / Version: v0.2.0 · Phase 2 · Electron 托盘端 / Electron tray app
 
 ## 版本简介 / Overview
 
-项目首个归档版本，完成 npm workspaces 脚手架和 Core Service 最小闭环。Core 以本地 HTTP/WebSocket 服务运行，具备一次性令牌鉴权、单实例锁、随机端口与端口文件、配置读写和能力查询；白板界面、托盘端与渲染层尚未实现。
+在 Core 之上加入 NBCenter Electron 托盘端。托盘进程读取端口文件连接 Core，展示连接状态与托盘菜单，并通过 WebSocket 订阅 Core 事件；归档记录 29 项 headless 测试通过。
 
-The first archived release establishes the npm-workspaces scaffold and a minimal Core Service. The Core runs as a local HTTP/WebSocket service with one-time token authentication, a single-instance lock, random port allocation and a port file, plus configuration and capability endpoints. The whiteboard UI, tray app, and renderer are not implemented yet.
+Adds the NBCenter Electron tray app on top of the Core. The tray process reads the port file, connects to the Core, shows connection state and a tray menu, and subscribes to Core events over WebSocket. The archive records 29 passing headless tests.
 
 ## 本版本重点 / Release highlights
 
-- **Monorepo 脚手架** — 四个 workspace（NBCenter / core / frontend / native），统一 TypeScript、ESLint、Prettier 与构建脚本。  
-  **Monorepo scaffold** — Four workspaces (NBCenter / core / frontend / native) with shared TypeScript, ESLint, Prettier, and build scripts.
-- **Core Service 启动链** — Fastify HTTP、WebSocket、JSON-RPC、生命周期管理与优雅退出。  
-  **Core service bootstrap** — Fastify HTTP, WebSocket, JSON-RPC, lifecycle management, and graceful shutdown.
-- **鉴权与端口协商** — 启动时生成一次性 UUID 令牌并写入令牌文件；随机空闲端口写入 core.port（host:port:token）。  
-  **Auth and port negotiation** — Generates a one-time UUID token and token file at startup; writes a random free port to core.port (host:port:token).
-- **基础端点与日志脱敏** — 提供 /v1/health、/v1/capabilities、/v1/config；日志对 Authorization、token、API key 等字段做掩码。  
-  **Baseline endpoints and log masking** — Exposes /v1/health, /v1/capabilities, and /v1/config; logs mask Authorization, tokens, API keys, and similar fields.
+- **托盘常驻进程** — Electron 主进程创建托盘图标，用颜色区分 Core 正常、断开、同步等状态。  
+  **Resident tray process** — The Electron main process creates a tray icon whose color reflects Core states such as normal, disconnected, and syncing.
+- **Core 连接器** — 读取端口与令牌，执行健康检查，建立 WebSocket 事件通道，带 30 秒心跳和指数退避重连。  
+  **Core connector** — Reads the port and token, performs health checks, opens a WebSocket event channel, and reconnects with a 30-second heartbeat and exponential backoff.
+- **托盘菜单与骨架入口** — 菜单包含启动白板、Core 状态/重启、设置中心、切换宿主、诊断信息与退出；其中白板、设置和宿主切换在本版本只是占位。  
+  **Tray menu and skeleton entries** — The menu includes launch whiteboard, Core status/restart, settings, host switch, diagnostics, and quit; whiteboard, settings, and host switching are placeholders in this release.
+- **29 项 headless 测试** — 覆盖端口文件解析、连接器状态、图标生成和托盘逻辑。  
+  **29 headless tests** — Cover port-file parsing, connector states, icon generation, and tray logic.
 
 ## 与上一版相比 / Changes since previous release
 
-首个版本，没有上一版可比。
+新增 NBCenter 托盘端与 Core 连接器；Core 协议本身未变。
 
-Initial release; there is no previous version to compare.
+Adds the NBCenter tray app and Core connector; the Core protocol itself is unchanged.
 
 ## 快速开始 / Quick start
 
 ```bash
 npm install
 npm run build
-npm run dev:service
+npm run dev:nbcenter
 ```
 
-Core 启动后，从 %APPDATA%\TheNormalBoard\core.port 读取端口与令牌，再携带 X-NBC-Token 访问端点。
+启动后托盘出现图标；设置中心只有占位窗口，白板窗口与宿主切换尚未实现。
 
-After the Core starts, read the port and token from %APPDATA%\TheNormalBoard\core.port and call endpoints with X-NBC-Token.
+A tray icon appears after launch. The settings center is only a placeholder window, and the whiteboard window and host switching are not implemented yet.
 
 ## 已知限制 / Known limitations
 
-- 没有白板页面、托盘端和渲染器；frontend、NBCenter、native 仅为目录骨架。  
-  No whiteboard page, tray app, or renderer; frontend, NBCenter, and native are directory skeletons only.
-- 没有文档导入和计算任务接口。  
-  No document import or compute-task API.
+- 设置中心只有占位窗口，没有真实设置页；白板窗口与宿主切换也尚未实现。  
+  The settings center is only a placeholder window with no real settings page; the whiteboard window and host switching are not implemented either.
+- 前端仍为空骨架，没有渲染器与文档模型。  
+  The frontend is still an empty skeleton with no renderer or document model.
 
 ## 验证 / Verification
 
-归档说明：Phase 0 脚手架与 Phase 1 Core Service 骨架完成。
+归档记录：29 项 headless 测试通过。
 
-Archive note: Phase 0 scaffold and Phase 1 Core Service skeleton completed.
+Archive note: 29 headless tests passed.
 
 ## 许可 / License
 

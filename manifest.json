@@ -1,33 +1,29 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "TheNormalBoard",
   "displayName": "TheNormalBoard 白板",
   "channel": "dev",
-
   "build": {
-    "number": 0,
-    "timestamp": "2026-12-04T00:00:00Z",
+    "number": 1,
+    "timestamp": "2026-12-04T11:19:43.376Z",
     "commit": "",
-    "branch": "main"
+    "branch": ""
   },
-
   "signing": {
     "enabled": false,
     "certificate": "",
     "timestampUrl": "http://timestamp.digicert.com"
   },
-
   "requirements": {
     "node": "26.13.1",
     "npm": "11.20.0",
     "java": "8",
     "python": "3.14"
   },
-
   "workspaces": {
-    "nbcenter": "0.1.0",
-    "core": "0.1.0",
-    "frontend": "0.1.0",
-    "native": "0.1.0"
+    "nbcenter": "0.2.0",
+    "core": "0.2.0",
+    "frontend": "0.2.0",
+    "native": "0.2.0"
   }
 }
