@@ -1,6 +1,6 @@
 {
   "name": "@tnb/native",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "TheNormalBoard Native — C 原生模块（笔迹压缩、加密、图像缩放）",
   "private": true,
   "license": "UNLICENSED",

@@ -1,6 +1,6 @@
 {
   "name": "@tnb/frontend",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "TheNormalBoard Frontend — 与宿主解耦的 Vue3 + 纯 HTML/JS/CSS 白板前端",
   "private": true,
   "license": "UNLICENSED",

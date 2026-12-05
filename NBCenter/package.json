@@ -1,6 +1,6 @@
 {
   "name": "@tnb/nbcenter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "NBCenter — TheNormalBoard 托盘常驻 Electron 应用（托盘/设置中心/宿主切换）",
   "private": true,
   "license": "UNLICENSED",
