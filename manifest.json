@@ -1,11 +1,11 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "name": "TheNormalBoard",
   "displayName": "TheNormalBoard 白板",
   "channel": "dev",
   "build": {
-    "number": 2,
-    "timestamp": "2026-12-04T11:44:31.053Z",
+    "number": 3,
+    "timestamp": "2026-12-04T12:09:30.181Z",
     "commit": "",
     "branch": ""
   },
@@ -21,9 +21,9 @@
     "python": "3.14"
   },
   "workspaces": {
-    "nbcenter": "0.3.0",
-    "core": "0.3.0",
-    "frontend": "0.3.0",
-    "native": "0.3.0"
+    "nbcenter": "0.4.0",
+    "core": "0.4.0",
+    "frontend": "0.4.0",
+    "native": "0.4.0"
   }
 }

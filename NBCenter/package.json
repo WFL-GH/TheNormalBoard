@@ -1,37 +1,52 @@
 {
   "name": "@tnb/nbcenter",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "NBCenter — TheNormalBoard 托盘常驻 Electron 应用（托盘/设置中心/宿主切换）",
   "private": true,
   "license": "UNLICENSED",
-  "main": "src/main/index.ts",
+  "main": "dist/main/index.js",
   "type": "module",
   "scripts": {
     "dev": "electron --import tsx . --enable-logging",
     "dev:tsx": "electron -r tsx . --enable-logging",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "start": "electron --import tsx . --prod",
-    "start:headless": "node --import tsx scripts/headless.mjs"
+    "start": "electron . --prod",
+    "start:headless": "node --import tsx scripts/headless.mjs",
+    "dist": "npm.cmd run build && electron-builder --win --dir",
+    "dist:portable": "npm.cmd run build && electron-builder --win portable",
+    "dist:nsis": "npm.cmd run build && electron-builder --win nsis"
   },
-  "dependencies": {},
   "devDependencies": {
     "@types/node": "^26.0.0",
     "electron": "^33.0.0",
+    "electron-builder": "^26.18.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   },
   "build": {
     "appId": "com.thenormalboard.nbcenter",
     "productName": "NBCenter",
+    "asar": true,
+    "asarUnpack": [],
     "directories": {
       "output": "release"
     },
     "files": [
-      "dist/**/*",
-      "assets/**/*",
-      "electron-builder.yml"
-    ]
+      "dist/**/*.js",
+      "package.json",
+      "!dist/**/*.map",
+      "!src/**",
+      "!scripts/**",
+      "!tsconfig.json",
+      "!**/*.d.ts"
+    ],
+    "win": {
+      "target": [
+        { "target": "dir", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    }
   },
   "engines": {
     "node": ">=20"

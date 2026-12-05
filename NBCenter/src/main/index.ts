@@ -26,6 +26,9 @@ const CORE_INDEX = resolve(PROJECT_ROOT, 'TheNormalBoard', 'core', 'src', 'index
 
 const logger = createLogger('nbcenter/main');
 
+// 打包模式标记
+const IS_PACKAGED = app.isPackaged;
+
 // ========= 应用状态 =========
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
@@ -56,6 +59,13 @@ app.on('second-instance', (_event, commandLine, _workingDir) => {
 
 // ========= Core Service 守护 =========
 async function ensureCoreService(): Promise<{ host: string; port: number; token: string } | null> {
+  // 打包模式：MVP 阶段跳过 Core 守护（Core 尚未独立打包）
+  // 未来：Core 独立 EXE，NBCenter spawn 它
+  if (IS_PACKAGED) {
+    logger.info('Packaged mode — Core Service skip (Phase 5+ will ship Core binary)');
+    return null;
+  }
+
   // 1. 尝试读取端口文件
   const portInfo = readPortFile();
   const token = readTokenFile();
