@@ -1,0 +1,44 @@
+{
+  "name": "@tnb/core",
+  "version": "0.1.0",
+  "description": "Core Service — TheNormalBoard 独立 Node.js 进程（HTTP/WS/JSON-RPC/调度/Git 同步）",
+  "private": true,
+  "license": "UNLICENSED",
+
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "tnb-core": "dist/index.js"
+  },
+
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@fastify/websocket": "^11.0.0",
+    "fastify": "^5.0.0",
+    "isomorphic-git": "^1.45.0",
+    "ws": "^8.18.0",
+    "winston": "^3.15.0"
+  },
+
+  "optionalDependencies": {
+    "keytar": "^7.9.0"
+  },
+
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

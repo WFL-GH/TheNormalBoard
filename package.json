@@ -1,0 +1,89 @@
+{
+  "name": "the-normal-board",
+  "version": "0.1.0",
+  "description": "跨宿主架构的新一代电子白板应用 - Cross-host architecture whiteboard application",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "TheNormalBoard Team",
+
+  "engines": {
+    "node": "=26.13.1",
+    "npm": ">=10"
+  },
+
+  "packageManager": "npm@11.20.0",
+
+  "workspaces": [
+    "NBCenter",
+    "TheNormalBoard/core",
+    "TheNormalBoard/frontend",
+    "TheNormalBoard/native"
+  ],
+
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:service": "npm run build -w @tnb/core",
+    "build:board": "npm run build -w @tnb/frontend",
+    "build:native": "npm run rebuild -w @tnb/native",
+
+    "dev": "concurrently -n service,board \"npm run dev -w @tnb/core\" \"npm run dev -w @tnb/frontend\"",
+    "dev:service": "npm run dev -w @tnb/core",
+    "dev:nbcenter": "npm run dev -w @tnb/nbcenter",
+
+    "lint": "eslint \"**/*.{ts,tsx,js,mjs,cjs}\" --max-warnings 0",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,css,html}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,css,html}\"",
+
+    "typecheck": "npm run typecheck --workspaces --if-present",
+
+    "version:write": "node scripts/write-version.mjs",
+    "version:read": "node -e \"console.log(require('./manifest.json').version)\"",
+
+    "clean": "rimraf node_modules ./*/node_modules ./*/dist ./*/build ./*/.turbo",
+    "clean:cache": "rimraf node_modules/.cache",
+
+    "reset": "npm run clean && npm install",
+
+    "test": "npm run test --workspaces --if-present",
+    "test:ci": "npm run test --workspaces --if-present --silent",
+
+    "security:scan": "node scripts/security-scan.mjs",
+    "changelog": "node scripts/generate-changelog.mjs",
+
+    "release:backup": "node scripts/build-release.mjs",
+    "release:dry": "node scripts/build-release.mjs --dry-run",
+    "release:bump": "node scripts/build-release.mjs --bump-only",
+
+    "workspace:list": "npm workspaces list"
+  },
+
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "concurrently": "^9.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-security": "^3.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.3.0",
+    "@eslint/js": "^9.0.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0"
+  },
+
+  "scripts-info": {
+    "build": "构建所有 workspace",
+    "dev": "同时启动 Core Service 和前端开发模式",
+    "dev:nbcenter": "启动 Electron 托盘应用",
+    "lint": "ESLint 检查（0 warning 严格模式）",
+    "format": "Prettier 格式化所有文件",
+    "typecheck": "TypeScript 类型检查",
+    "version:write": "从 manifest.json 同步版本号到所有 workspace",
+    "clean": "清除所有 node_modules 和构建产物",
+    "reset": "清除并重新安装",
+    "workspace:list": "列出所有 npm workspaces"
+  }
+}

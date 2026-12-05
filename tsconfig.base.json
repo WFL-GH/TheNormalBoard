@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    /* Target & Module */
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+
+    /* Strict Type Checking */
+    "strict": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "exactOptionalPropertyTypes": true,
+    "useUnknownInCatchVariables": true,
+
+    /* Module features */
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false,
+
+    /* Output */
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "inlineSources": false,
+    "skipLibCheck": true,
+
+    /* Path mapping - 各 workspace 可覆盖 */
+    "baseUrl": ".",
+    "paths": {
+      "@tnb/core": ["TheNormalBoard/core/src/index.ts"],
+      "@tnb/core/*": ["TheNormalBoard/core/src/*"],
+      "@tnb/frontend": ["TheNormalBoard/frontend/src/index.ts"],
+      "@tnb/frontend/*": ["TheNormalBoard/frontend/src/*"],
+      "@tnb/native": ["TheNormalBoard/native/src/index.ts"],
+      "@tnb/native/*": ["TheNormalBoard/native/src/*"],
+      "@tnb/shared": ["TheNormalBoard/shared/src/index.ts"],
+      "@tnb/shared/*": ["TheNormalBoard/shared/src/*"]
+    }
+  },
+
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "out",
+    "target",
+    ".turbo",
+    ".cache",
+    "**/*.tsbuildinfo"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@tnb/native",
+  "version": "0.1.0",
+  "description": "TheNormalBoard Native — C 原生模块（笔迹压缩、加密、图像缩放）",
+  "private": true,
+  "license": "UNLICENSED",
+
+  "main": "src/index.mjs",
+  "type": "module",
+
+  "scripts": {
+    "rebuild": "node-gyp rebuild",
+    "build": "node-gyp rebuild",
+    "clean": "node-gyp clean",
+    "install": "node-gyp rebuild --directory . || echo 'Native module build skipped - will use JS fallback'"
+  },
+
+  "dependencies": {
+    "node-addon-api": "^8.0.0",
+    "node-gyp": "^10.0.0"
+  }
+}
